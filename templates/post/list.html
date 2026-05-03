@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Product list
+{% endblock %}
+
+{% block main %}
+    <h1>Product list page</h1>
+    <a href="{% url 'post_create' %}">
+        <button class="btn btn-info">create</button>
+    </a> <br> <br>
+
+    <div class="books">
+        {% for post in posts %}
+            <div class="book-card">
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.description }}</p>
+                <p>{{ post.created_time }}</p>
+                <a href="{% url 'post_detail' post.id %}"><button class="btn btn-info">Detail</button></a>
+                {% if post.author == request.user %}
+                    <a href="{% url 'post_update' post.id %}"><button class="btn btn-warning">update</button></a>
+                    <a href="{% url 'post_delete' post.id %}"><button class="btn btn-danger">delete</button></a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>Hali productlar yo'q</p>
+        {% endfor %}
+    </div>
+
+
+        <nav aria-label="page">
+      <ul class="pagination">
+    <!--      preveus-->
+        {% if games.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?search={{ search }}&page={{ games.previous_page_number }}" tabindex="-1" aria-disabled="true">Previous</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+            </li>
+        {% endif %}
+
+    <!--    {% for game in games %}-->
+    <!--        {% if games.number == game.number%}-->
+    <!--            <li class="page-item active"><a class="page-link" href="?search={{ search }}&page={{ game.number }}">{{ game.number }}</a></li>-->
+    <!--        {% else %}-->
+    <!--            <li class="page-item disabled"><a class="page-link" href="?search={{ search }}&page={{ game.number }}">{{ game.number }}</a></li>-->
+    <!--        {% endif %}-->
+    <!--    {% endfor %}-->
+
+
+        {% for game in games.paginator %}
+            {% if games.number == game %}
+                <li class="page-item active">
+                    <a class="page-link" href="?search={{ search }}&page={{ game.number }}">{{ game.number }}</a>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?search={{ search }}&page={{ game.number }}">{{ game.number }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+
+        {% if games.has_next %}
+            <li class="page-item"><a class="page-link" href="?search={{ search }}&page={{ games.next_page_number }}">Next</a></li>
+        {% else %}
+            <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+{% endblock %}

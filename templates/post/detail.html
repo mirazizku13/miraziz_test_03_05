@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Product detail
+{% endblock %}
+
+{% block main %}
+    <h1>Product detail</h1>
+
+    <div class="books">
+        <div class="book-card">
+            <h1>product name: {{ post.title }}</h1>
+            <h4>koment: {{ post.content }}</h4>
+            <p>create_by :{{ post.author }}</p>
+            <p>{{ product.created_at }}</p>
+
+            <h3>Comments:</h3>
+            {% for comment in post.commentpost_set.all %}
+                <p><b>{{ comment.author }}</b>: {{ comment.text }}</p>
+            {% endfor %}
+
+            <form method="post" action="{% url 'add_comment' post.pk %}">
+                {% csrf_token %}
+                <textarea name="text"></textarea><br>
+                <button class="btn btn-info" type="submit">Send</button>
+            </form><br>
+            <a href="{% url 'post_list' %}"><button class="btn btn-info">Back</button></a>
+            {% if request.user.role == 'Poster' and post.author == request.user %}
+                <a href="{% url 'post_update' post.pk %}" class="btn btn-warning">✏️ Tahrirlash</a>
+                <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">🗑️ O'chirish</a>
+            {% endif %}
+{##}
+{#            {% if request.user.role == 'Moderator' %}#}
+{#                <a href="{% url 'post_publish' game.id %}" class="btn btn-primary">Publish</a>#}
+{#            {% endif %}#}
+        </div>
+    </div>
+{% endblock %}
